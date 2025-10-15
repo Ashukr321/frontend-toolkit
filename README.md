@@ -168,6 +168,54 @@ Tutorials, documentation, courses, and educational content.
 - **Frontend Masters** - Paid, deep dive courses
 - **Egghead.io** - Bite-sized advanced lessons
 
+## 🚀 Performance & Optimization Guides
+
+Comprehensive guides for building high-performance frontend applications:
+
+### 📊 [Performance Monitoring](./1-performance/)
+Tools and techniques for measuring and optimizing web performance.
+- **[Lighthouse](./1-performance/lighthouse.md)** - Comprehensive performance auditing
+- **[React Profiler](./1-performance/react-profiler.md)** - Component-level performance analysis
+- **[Bundle Analyzer](./1-performance/bundle-analyzer.md)** - Bundle size analysis and optimization
+- **[WebPageTest](./1-performance/webpagetest.md)** - Real-world performance testing
+
+### 🔧 [Code Quality](./2-code-quality/)
+Essential tools for maintaining high code quality and consistency.
+- **[ESLint & Prettier](./2-code-quality/eslint-prettier.md)** - Code linting and formatting
+- **[TypeScript](./2-code-quality/typescript.md)** - Type safety and developer experience
+- **[Babel](./2-code-quality/babel.md)** - JavaScript transpilation and optimization
+
+### 🎨 [Assets Optimization](./3-assets-optimization/)
+Techniques for optimizing images, SVGs, and fonts for web performance.
+- **[Image Compression](./3-assets-optimization/image-compression.md)** - Image optimization and modern formats
+- **[SVG Optimization](./3-assets-optimization/svg-optimization.md)** - Vector graphics optimization
+- **[Font Optimization](./3-assets-optimization/font-optimization.md)** - Web font loading strategies
+
+### 🌐 [Network & API](./4-network-api/)
+API optimization, caching strategies, and network performance.
+- **[Caching Strategies](./4-network-api/caching.md)** - React Query, SWR, and caching patterns
+- **[API Testing](./4-network-api/api-testing.md)** - Comprehensive API testing strategies
+- **[GraphQL Optimization](./4-network-api/graphql.md)** - GraphQL query optimization
+
+### 🏗️ [Build & Deploy](./5-build-deploy/)
+Build optimization, deployment strategies, and production readiness.
+- **[Webpack & Vite](./5-build-deploy/webpack-vite.md)** - Build tools and bundling optimization
+- **[Code Splitting](./5-build-deploy/code-splitting.md)** - Bundle splitting strategies
+- **[Minification](./5-build-deploy/minification.md)** - Code compression and optimization
+- **[Next.js Optimization](./5-build-deploy/nextjs-optimization.md)** - SSR, SSG, and performance
+
+### 📈 [Monitoring & Logging](./6-monitoring-logging/)
+Production monitoring, error tracking, and user analytics.
+- **[Sentry](./6-monitoring-logging/sentry.md)** - Error tracking and performance monitoring
+- **[LogRocket](./6-monitoring-logging/logrocket.md)** - Session replay and user behavior analysis
+- **[Google Analytics](./6-monitoring-logging/google-analytics.md)** - Web analytics and user tracking
+
+### 🛠️ [Development Utilities](./7-dev-utilities/)
+Essential development tools for enhanced productivity and debugging.
+- **[Storybook](./7-dev-utilities/storybook.md)** - Component development and documentation
+- **[React DevTools](./7-dev-utilities/react-devtools.md)** - React debugging and inspection
+- **[Design Handoff](./7-dev-utilities/design-handoff.md)** - Design to code workflow
+
 ## 🚀 Quick Start
 
 1. **Explore Categories**: Browse through the library categories to find tools relevant to your project
