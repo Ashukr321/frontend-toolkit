@@ -353,6 +353,123 @@ export default defineConfig({
 
 **Use Cases**: Modern development workflow, fast builds, development server
 
+## Sonar
+
+**Description**: Code quality and security analysis platform that helps identify bugs, vulnerabilities, and code smells.
+
+**Key Features**:
+- Code quality analysis
+- Security vulnerability detection
+- Code smell identification
+- Duplicate code detection
+- Technical debt tracking
+- Multi-language support
+- CI/CD integration
+- Pull request analysis
+
+**Installation**:
+```bash
+# SonarQube Community Edition (self-hosted)
+docker run -d --name sonarqube -p 9000:9000 sonarqube:community
+
+# SonarCloud (cloud service)
+# No installation required, just connect your repository
+```
+
+**Configuration** (sonar-project.properties):
+```properties
+# Project identification
+sonar.projectKey=my-project
+sonar.projectName=My Project
+sonar.projectVersion=1.0
+
+# Source code
+sonar.sources=src
+sonar.tests=src/test
+sonar.exclusions=**/node_modules/**,**/dist/**,**/build/**
+
+# Language specific
+sonar.javascript.lcov.reportPaths=coverage/lcov.info
+sonar.typescript.lcov.reportPaths=coverage/lcov.info
+
+# Quality gates
+sonar.qualitygate.wait=true
+```
+
+**GitHub Actions Integration** (.github/workflows/sonar.yml):
+```yaml
+name: SonarCloud Analysis
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  sonarcloud:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run tests
+        run: npm test -- --coverage
+      
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarcloud-github-action@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+```
+
+**Package.json Scripts**:
+```json
+{
+  "scripts": {
+    "sonar": "sonar-scanner",
+    "test:coverage": "jest --coverage",
+    "lint:sonar": "eslint src --ext .js,.jsx,.ts,.tsx --format json --output-file eslint-report.json"
+  }
+}
+```
+
+**Basic Usage**:
+```bash
+# Run SonarQube analysis
+npm run sonar
+
+# With coverage
+npm run test:coverage
+npm run sonar
+
+# With linting
+npm run lint:sonar
+npm run sonar
+```
+
+**Quality Gates**:
+```javascript
+// sonar-project.properties
+sonar.qualitygate.wait=true
+
+// Custom quality gate rules
+sonar.qualitygate.wait=true
+sonar.qualitygate.wait.timeout=300
+```
+
+**Use Cases**: Code quality monitoring, security scanning, technical debt management, CI/CD integration
+
 ## Webpack
 
 **Description**: Static module bundler for modern JavaScript applications with extensive customization options.
@@ -440,6 +557,7 @@ module.exports = {
 | TypeScript | Type Safety | Medium | Fast | Large projects |
 | Vite | Build Tool | Low | Very Fast | Modern projects |
 | Webpack | Build Tool | High | Medium | Complex projects |
+| Sonar | Code Analysis | Medium | Medium | Quality monitoring |
 
 ## When to Use Each
 

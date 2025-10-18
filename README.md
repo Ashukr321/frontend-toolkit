@@ -32,6 +32,12 @@ Component libraries and design systems for creating beautiful user interfaces.
 - **Ant Design** - Enterprise-class UI design language
 - **ShadCN/UI** - Beautifully designed components built with Radix UI
 - **React Icons** - Popular icon libraries as React components with easy customization
+- **CMDK** - Fast, unstyled command menu component with keyboard navigation
+- **Embla Carousel React** - Lightweight carousel library with smooth scrolling
+- **Lucide React** - Beautiful & consistent icon toolkit (1000+ icons)
+- **Motion (Framer Motion)** - Production-ready motion library for React
+- **React Resizable Panels** - Resizable panel components with smooth interactions
+- **Vaul** - Unstyled drawer components with smooth animations
 
 ### 💅 [Styling Solutions](./libraries/styling.md)
 CSS frameworks, styling libraries, and animation tools.
@@ -53,6 +59,8 @@ Libraries for building and validating forms.
 - **Formik** - Build forms without tears
 - **Yup** - JavaScript object schema validation
 - **Zod** - TypeScript-first schema validation
+- **Input OTP** - One-time password input component with validation
+- **React Day Picker** - Flexible date picker component with customizable styling
 
 ### 🌐 [API & Data Fetching](./libraries/api.md)
 Tools for making HTTP requests and managing API interactions.
@@ -70,6 +78,7 @@ Libraries for creating charts and data visualizations.
 Essential utility libraries for common programming tasks.
 - **Lodash** - Modern JavaScript utility library
 - **clsx** - Tiny utility for constructing className strings
+- **tailwind-merge** - Utility function to merge Tailwind CSS classes without conflicts
 - **date-fns** - Modern JavaScript date utility library
 - **uuid** - Generate RFC4122 compliant UUIDs
 
@@ -87,6 +96,7 @@ Essential development and build tools.
 - **TypeScript** - Typed superset of JavaScript
 - **Vite** - Next generation frontend tooling
 - **Webpack** - Static module bundler
+- **Sonar** - Code quality and security analysis platform
 
 ### 🔐 [Authentication](./libraries/auth.md)
 Authentication and authorization solutions.

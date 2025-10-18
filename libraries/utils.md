@@ -146,6 +146,82 @@ function VariantButton({ variant = 'primary', ...props }) {
 
 **Use Cases**: Conditional styling, Tailwind CSS integration, dynamic class names
 
+## tailwind-merge
+
+**Description**: Utility function to merge Tailwind CSS classes without style conflicts.
+
+**Key Features**:
+- Merges Tailwind classes intelligently
+- Resolves conflicts automatically
+- TypeScript support
+- Small bundle size
+- Handles responsive and state variants
+- Works with custom Tailwind configs
+
+**Installation**:
+```bash
+npm install tailwind-merge
+```
+
+**Basic Usage**:
+```jsx
+import { twMerge } from 'tailwind-merge';
+
+// Basic merging
+const classes = twMerge('px-2 py-1', 'px-4 py-2'); // 'px-4 py-2'
+
+// Resolves conflicts
+const buttonClasses = twMerge(
+  'bg-red-500 text-white',
+  'bg-blue-500' // This overrides bg-red-500
+); // 'text-white bg-blue-500'
+
+// With conditional classes
+function Button({ variant, size, className, ...props }) {
+  return (
+    <button
+      className={twMerge(
+        'px-4 py-2 rounded font-medium transition-colors',
+        {
+          'bg-blue-500 text-white hover:bg-blue-600': variant === 'primary',
+          'bg-gray-200 text-gray-700 hover:bg-gray-300': variant === 'secondary',
+          'px-2 py-1 text-sm': size === 'sm',
+          'px-6 py-3 text-lg': size === 'lg',
+        },
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+// Custom configuration
+import { extendTailwindMerge } from 'tailwind-merge';
+
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      'font-size': ['text-2xs', 'text-3xs'],
+    },
+  },
+});
+
+// Usage with custom classes
+const customClasses = twMerge('text-2xs', 'text-lg'); // 'text-lg'
+```
+
+**Use Cases**: Dynamic Tailwind classes, component variants, class conflict resolution
+
+## Comparison Table
+
+| Library | Bundle Size | Tree Shakeable | TypeScript | Use Case |
+|---------|-------------|----------------|------------|----------|
+| Lodash | Large (full) | Yes (individual) | Good | Data manipulation |
+| clsx | Tiny | N/A | Excellent | Conditional classes |
+| tailwind-merge | Small | Yes | Excellent | Tailwind class merging |
+| date-fns | Small (tree-shakeable) | Yes | Excellent | Date operations |
+| UUID | Tiny | Yes | Excellent | Unique identifiers |
+
 ## date-fns
 
 **Description**: Modern JavaScript date utility library with modular architecture and TypeScript support.

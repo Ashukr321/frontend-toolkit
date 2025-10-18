@@ -259,6 +259,247 @@ function App() {
 
 **Use Cases**: TypeScript projects, API validation, form validation with type safety
 
+## Input OTP
+
+**Description**: One-time password input component for React with customizable styling and validation.
+
+**Key Features**:
+- OTP input fields
+- Auto-focus navigation
+- Paste support
+- Customizable length
+- TypeScript support
+- Accessible
+- Mobile-friendly
+- Validation support
+
+**Installation**:
+```bash
+npm install input-otp
+```
+
+**Basic Usage**:
+```jsx
+import { InputOTP, InputOTPGroup, InputOTPSlot } from 'input-otp';
+
+function OTPInput() {
+  const [value, setValue] = useState('');
+
+  return (
+    <div className="space-y-4">
+      <InputOTP
+        maxLength={6}
+        value={value}
+        onChange={setValue}
+      >
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+          <InputOTPSlot index={4} />
+          <InputOTPSlot index={5} />
+        </InputOTPGroup>
+      </InputOTP>
+      
+      <p className="text-sm text-gray-500">
+        Enter the 6-digit code sent to your phone
+      </p>
+    </div>
+  );
+}
+
+// With validation
+function OTPForm() {
+  const [value, setValue] = useState('');
+  const [isValid, setIsValid] = useState(false);
+
+  const handleComplete = (otp) => {
+    // Validate OTP
+    const valid = otp.length === 6 && /^\d+$/.test(otp);
+    setIsValid(valid);
+    
+    if (valid) {
+      // Submit OTP
+      console.log('OTP submitted:', otp);
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <InputOTP
+        maxLength={6}
+        value={value}
+        onChange={setValue}
+        onComplete={handleComplete}
+      >
+        <InputOTPGroup>
+          {Array.from({ length: 6 }, (_, i) => (
+            <InputOTPSlot 
+              key={i} 
+              index={i}
+              className={isValid ? 'border-green-500' : 'border-gray-300'}
+            />
+          ))}
+        </InputOTPGroup>
+      </InputOTP>
+      
+      {isValid && (
+        <p className="text-sm text-green-600">
+          ✓ Valid OTP entered
+        </p>
+      )}
+    </div>
+  );
+}
+
+// With custom styling
+function CustomOTP() {
+  return (
+    <InputOTP maxLength={4}>
+      <InputOTPGroup className="gap-2">
+        <InputOTPSlot 
+          index={0} 
+          className="w-12 h-12 text-center border-2 border-gray-300 rounded-lg focus:border-blue-500"
+        />
+        <InputOTPSlot 
+          index={1} 
+          className="w-12 h-12 text-center border-2 border-gray-300 rounded-lg focus:border-blue-500"
+        />
+        <InputOTPSlot 
+          index={2} 
+          className="w-12 h-12 text-center border-2 border-gray-300 rounded-lg focus:border-blue-500"
+        />
+        <InputOTPSlot 
+          index={3} 
+          className="w-12 h-12 text-center border-2 border-gray-300 rounded-lg focus:border-blue-500"
+        />
+      </InputOTPGroup>
+    </InputOTP>
+  );
+}
+```
+
+**Use Cases**: Two-factor authentication, phone verification, email verification, security codes
+
+## React Day Picker
+
+**Description**: Flexible date picker component for React with customizable styling and date selection.
+
+**Key Features**:
+- Date selection
+- Date range selection
+- Customizable styling
+- TypeScript support
+- Internationalization
+- Keyboard navigation
+- Accessible
+- Multiple selection modes
+
+**Installation**:
+```bash
+npm install react-day-picker
+```
+
+**Basic Usage**:
+```jsx
+import { DayPicker } from 'react-day-picker';
+import 'react-day-picker/dist/style.css';
+
+function DatePicker() {
+  const [selected, setSelected] = useState();
+
+  return (
+    <DayPicker
+      mode="single"
+      selected={selected}
+      onSelect={setSelected}
+      className="rounded-lg border p-4"
+    />
+  );
+}
+
+// Date range picker
+function DateRangePicker() {
+  const [range, setRange] = useState();
+
+  return (
+    <DayPicker
+      mode="range"
+      selected={range}
+      onSelect={setRange}
+      numberOfMonths={2}
+      className="rounded-lg border p-4"
+    />
+  );
+}
+
+// With custom styling
+function CustomDatePicker() {
+  const [selected, setSelected] = useState();
+
+  return (
+    <DayPicker
+      mode="single"
+      selected={selected}
+      onSelect={setSelected}
+      className="rdp"
+      classNames={{
+        months: 'flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0',
+        month: 'space-y-4',
+        caption: 'flex justify-center pt-1 relative items-center',
+        caption_label: 'text-sm font-medium',
+        nav: 'space-x-1 flex items-center',
+        nav_button: 'h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100',
+        nav_button_previous: 'absolute left-1',
+        nav_button_next: 'absolute right-1',
+        table: 'w-full border-collapse space-y-1',
+        head_row: 'flex',
+        head_cell: 'text-gray-500 rounded-md w-9 font-normal text-[0.8rem]',
+        row: 'flex w-full mt-2',
+        cell: 'text-center text-sm p-0 relative [&:has([aria-selected])]:bg-blue-500 first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20',
+        day: 'h-9 w-9 p-0 font-normal aria-selected:opacity-100',
+        day_selected: 'bg-blue-500 text-white hover:bg-blue-600 focus:bg-blue-500',
+        day_today: 'bg-gray-100 text-gray-900',
+        day_outside: 'text-gray-400 opacity-50',
+        day_disabled: 'text-gray-400 opacity-50',
+        day_range_middle: 'aria-selected:bg-blue-500 aria-selected:text-white',
+        day_hidden: 'invisible',
+      }}
+    />
+  );
+}
+
+// With form integration
+function FormDatePicker() {
+  const { register, setValue, watch } = useForm();
+  const [selected, setSelected] = useState();
+
+  const handleSelect = (date) => {
+    setSelected(date);
+    setValue('date', date);
+  };
+
+  return (
+    <div className="space-y-2">
+      <label className="text-sm font-medium">Select Date</label>
+      <DayPicker
+        mode="single"
+        selected={selected}
+        onSelect={handleSelect}
+        className="rounded-lg border p-4"
+      />
+      <input
+        type="hidden"
+        {...register('date')}
+      />
+    </div>
+  );
+}
+```
+
+**Use Cases**: Date selection, booking systems, calendar widgets, date range selection
+
 ## Comparison Table
 
 | Library | Bundle Size | TypeScript | Performance | Learning Curve |
@@ -267,6 +508,8 @@ function App() {
 | Formik | Medium | Good | Medium | Low |
 | Yup | Small | Good | High | Low |
 | Zod | Small | Excellent | High | Medium |
+| Input OTP | Small | Excellent | High | Low |
+| React Day Picker | Medium | Excellent | High | Low |
 
 ## When to Use Each
 
