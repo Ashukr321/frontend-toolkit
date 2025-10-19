@@ -857,6 +857,95 @@ function CustomDrawer() {
 
 **Use Cases**: Mobile menus, settings panels, bottom sheets, modal alternatives
 
+## dnd-kit (Drag and Drop)
+
+**Description**: A modern, accessible, and extensible drag-and-drop toolkit for React. Built on sensors with excellent keyboard support and customizable collision detection.
+
+**Key Features**:
+- Accessible by default (keyboard + screen reader friendly)
+- Sensor-based architecture (pointer, mouse, touch, keyboard)
+- Reorderable lists and sortable grids
+- Custom collision detection strategies
+- Auto-scrolling, drag overlays, constraints
+- TypeScript support and small core
+
+**Installation**:
+```bash
+npm install @dnd-kit/core
+```
+
+**Basic Usage**:
+```jsx
+import { DndContext, useDraggable, useDroppable } from '@dnd-kit/core';
+
+function Draggable({ id }) {
+  const { attributes, listeners, setNodeRef, transform } = useDraggable({ id });
+  const style = {
+    transform: transform ? `translate3d(${transform.x}px, ${transform.y}px, 0)` : undefined,
+    width: 80,
+    height: 80,
+    background: '#60a5fa',
+    borderRadius: 8,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: 'white'
+  };
+
+  return (
+    <button ref={setNodeRef} style={style} {...listeners} {...attributes}>
+      Drag me
+    </button>
+  );
+}
+
+function Droppable({ id, children }) {
+  const { isOver, setNodeRef } = useDroppable({ id });
+  const style = {
+    width: 160,
+    height: 160,
+    borderRadius: 12,
+    border: '2px dashed #cbd5e1',
+    background: isOver ? '#ecfeff' : 'transparent',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center'
+  };
+
+  return (
+    <div ref={setNodeRef} style={style}>
+      {children}
+    </div>
+  );
+}
+
+function Example() {
+  const handleDragEnd = (event) => {
+    const { over } = event;
+    if (over) {
+      // Handle drop on `over.id`
+      console.log('Dropped on', over.id);
+    }
+  };
+
+  return (
+    <DndContext onDragEnd={handleDragEnd}>
+      <div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
+        <Draggable id="draggable-1" />
+        <Droppable id="dropzone-1">Drop here</Droppable>
+      </div>
+    </DndContext>
+  );
+}
+```
+
+// Sortable lists (via `@dnd-kit/sortable`)
+```bash
+npm install @dnd-kit/sortable
+```
+
+**Use Cases**: Drag-and-drop interactions, sortable lists/grids, kanban boards, file reordering
+
 ## Comparison Table
 
 | Library | Bundle Size | Learning Curve | Customization | Design System |

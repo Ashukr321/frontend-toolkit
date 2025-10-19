@@ -38,6 +38,7 @@ Component libraries and design systems for creating beautiful user interfaces.
 - **Motion (Framer Motion)** - Production-ready motion library for React
 - **React Resizable Panels** - Resizable panel components with smooth interactions
 - **Vaul** - Unstyled drawer components with smooth animations
+ - **dnd-kit** - Modern, accessible drag-and-drop toolkit for React
 
 ### 💅 [Styling Solutions](./libraries/styling.md)
 CSS frameworks, styling libraries, and animation tools.
