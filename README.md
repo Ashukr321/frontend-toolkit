@@ -38,7 +38,10 @@ Component libraries and design systems for creating beautiful user interfaces.
 - **Motion (Framer Motion)** - Production-ready motion library for React
 - **React Resizable Panels** - Resizable panel components with smooth interactions
 - **Vaul** - Unstyled drawer components with smooth animations
- - **dnd-kit** - Modern, accessible drag-and-drop toolkit for React
+- **dnd-kit** - Modern, accessible drag-and-drop toolkit for React
+- **Lottie React** - Render high-quality Lottie vector animations
+- **React Country Flag** - Render country flags as SVG or emoji via ISO codes
+- **React Player** - Universal video and audio player component
 
 ### 💅 [Styling Solutions](./libraries/styling.md)
 CSS frameworks, styling libraries, and animation tools.
@@ -62,6 +65,7 @@ Libraries for building and validating forms.
 - **Zod** - TypeScript-first schema validation
 - **Input OTP** - One-time password input component with validation
 - **React Day Picker** - Flexible date picker component with customizable styling
+- **React Phone Number Input** - International phone number input with country flag selector
 
 ### 🌐 [API & Data Fetching](./libraries/api.md)
 Tools for making HTTP requests and managing API interactions.
@@ -81,7 +85,12 @@ Essential utility libraries for common programming tasks.
 - **clsx** - Tiny utility for constructing className strings
 - **tailwind-merge** - Utility function to merge Tailwind CSS classes without conflicts
 - **date-fns** - Modern JavaScript date utility library
+- **Moment.js (moment)** - Parse, validate, manipulate, and display dates and times
+- **query-string** - Parse and stringify URL query strings
 - **uuid** - Generate RFC4122 compliant UUIDs
+- **file-saver** - Client-side file saving solution (`saveAs`)
+- **js-file-download** - Simple file download trigger function
+- **ExcelJS** - Read, edit, and write XLSX spreadsheets with styling and formulas
 
 ### 🧪 [Testing](./libraries/testing.md)
 Testing frameworks and tools for ensuring code quality.
@@ -98,6 +107,9 @@ Essential development and build tools.
 - **Vite** - Next generation frontend tooling
 - **Webpack** - Static module bundler
 - **Sonar** - Code quality and security analysis platform
+- **react-scripts** - CRA build, test, and dev-server scripts
+- **web-vitals** - RUM metrics library for Core Web Vitals (CLS, INP, LCP, FID, TTFB)
+- **env-cmd** - Execute CLI commands using `.env` files
 
 ### 🔐 [Authentication](./libraries/auth.md)
 Authentication and authorization solutions.

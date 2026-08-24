@@ -212,16 +212,6 @@ const customClasses = twMerge('text-2xs', 'text-lg'); // 'text-lg'
 
 **Use Cases**: Dynamic Tailwind classes, component variants, class conflict resolution
 
-## Comparison Table
-
-| Library | Bundle Size | Tree Shakeable | TypeScript | Use Case |
-|---------|-------------|----------------|------------|----------|
-| Lodash | Large (full) | Yes (individual) | Good | Data manipulation |
-| clsx | Tiny | N/A | Excellent | Conditional classes |
-| tailwind-merge | Small | Yes | Excellent | Tailwind class merging |
-| date-fns | Small (tree-shakeable) | Yes | Excellent | Date operations |
-| UUID | Tiny | Yes | Excellent | Unique identifiers |
-
 ## date-fns
 
 **Description**: Modern JavaScript date utility library with modular architecture and TypeScript support.
@@ -431,21 +421,261 @@ const createUser = async (userData) => {
 
 **Use Cases**: Unique identifiers, database keys, session IDs, temporary IDs
 
+## Moment.js (moment)
+
+**Description**: JavaScript date library for parsing, validating, manipulating, and formatting dates with an object-oriented chainable API.
+
+**Key Features**:
+- Object-oriented date manipulation
+- Human-readable date parsing & formatting
+- Relative time formatting ("3 days ago", "in 2 hours")
+- Multi-language locale support
+- Duration and unit calculation
+- Timezone support (via `moment-timezone`)
+
+**Installation**:
+```bash
+npm install moment
+```
+
+**Basic Usage**:
+```jsx
+import moment from 'moment';
+
+// Formatting dates
+const now = moment();
+console.log(now.format('YYYY-MM-DD HH:mm:ss'));
+
+// Relative time
+console.log(moment('2026-01-01').fromNow());
+
+// Date manipulation (mutable chaining)
+const nextWeek = moment().add(7, 'days').subtract(1, 'month');
+
+// Date comparison
+const isBefore = moment('2025-12-25').isBefore('2026-01-01'); // true
+
+// React component example
+import { useState, useEffect } from 'react';
+
+function RelativeTimestamp({ timestamp }) {
+  const [timeAgo, setTimeAgo] = useState(moment(timestamp).fromNow());
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTimeAgo(moment(timestamp).fromNow());
+    }, 60000);
+    return () => clearInterval(interval);
+  }, [timestamp]);
+
+  return <span title={moment(timestamp).format('LLLL')}>{timeAgo}</span>;
+}
+```
+
+**Use Cases**: Legacy codebases, object-oriented date chaining, rich relative time display.
+
+## query-string
+
+**Description**: Powerful utility for parsing and stringifying URL query strings with advanced options like array formats and type casting.
+
+**Key Features**:
+- Parse query strings into JavaScript objects
+- Stringify objects into URL query parameters
+- Array formatting options (`bracket`, `comma`, `index`, `separator`, `none`)
+- Boolean and number type casting
+- URL parsing (extracts path and query params separately)
+- Custom encoder / decoder support
+
+**Installation**:
+```bash
+npm install query-string
+```
+
+**Basic Usage**:
+```jsx
+import queryString from 'query-string';
+
+// Basic parsing
+const parsed = queryString.parse('?name=John&age=30&active=true', { parseBooleans: true, parseNumbers: true });
+// Output: { name: 'John', age: 30, active: true }
+
+// Basic stringifying
+const stringified = queryString.stringify({ category: 'tech', tags: ['react', 'js'] }, { arrayFormat: 'bracket' });
+// Output: 'category=tech&tags[]=react&tags[]=js'
+
+// Full URL handling
+const parsedUrl = queryString.parseUrl('https://example.com/search?q=frontend&page=2');
+
+const newUrl = queryString.stringifyUrl({
+  url: 'https://example.com/search',
+  query: { q: 'react', page: 1, filter: 'recent' }
+});
+
+// React Router integration example
+import { useLocation, useNavigate } from 'react-router-dom';
+
+function SearchFilters() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  
+  const queryParams = queryString.parse(location.search);
+
+  const updateSearch = (newTerm) => {
+    const updatedQuery = queryString.stringify({
+      ...queryParams,
+      q: newTerm,
+      page: 1
+    });
+    navigate(`/search?${updatedQuery}`);
+  };
+
+  return (
+    <div>
+      <input
+        type="text"
+        defaultValue={queryParams.q || ''}
+        onBlur={(e) => updateSearch(e.target.value)}
+        placeholder="Search..."
+      />
+    </div>
+  );
+}
+```
+
+**Use Cases**: Handling URL search parameters, deep-linking, pagination filtering, API request formatting.
+
+## file-saver
+
+**Description**: The HTML5 `saveAs()` solution for saving files on the client side, ideal for downloading Blobs, generated files, and images.
+
+**Key Features**:
+- Cross-browser client-side file saving
+- Saves Blobs, Files, and Canvas drawings
+- Automatic filename handling and MIME types
+- Handles fallback for older browsers
+
+**Installation**:
+```bash
+npm install file-saver
+npm install --save-dev @types/file-saver
+```
+
+**Basic Usage**:
+```jsx
+import { saveAs } from 'file-saver';
+
+// Save plain text file
+const blob = new Blob(["Hello, world!"], { type: "text/plain;charset=utf-8" });
+saveAs(blob, "hello.txt");
+
+// Save Canvas image
+const canvas = document.getElementById("my-canvas");
+canvas.toBlob((blob) => {
+  saveAs(blob, "image.png");
+});
+```
+
+**Use Cases**: Exporting user-generated files, downloading generated reports/images, client-side Blob saving.
+
+## js-file-download
+
+**Description**: Lightweight JavaScript function for triggering file downloads programmatically from strings, buffers, or Blobs.
+
+**Key Features**:
+- Minimalist zero-dependency helper
+- Triggers standard browser download dialog
+- Accepts raw string data, ArrayBuffers, or Blobs
+
+**Installation**:
+```bash
+npm install js-file-download
+```
+
+**Basic Usage**:
+```jsx
+import fileDownload from 'js-file-download';
+import axios from 'axios';
+
+// Download file from API response
+const downloadReport = async () => {
+  const response = await axios.get('/api/reports/pdf', { responseType: 'blob' });
+  fileDownload(response.data, 'report.pdf');
+};
+```
+
+**Use Cases**: Direct file download triggers from API binary responses, quick client-side file downloads.
+
+## ExcelJS
+
+**Description**: Comprehensive spreadsheet library for reading, manipulating, and writing XLSX spreadsheets with custom formatting, styling, and formulas.
+
+**Key Features**:
+- Read & Write Excel files (XLSX, CSV)
+- Rich cell styling (fonts, fills, borders, alignment)
+- Formulas & conditional formatting
+- Support for images & charts inside sheets
+- Streaming API for handling massive datasets with low memory
+
+**Installation**:
+```bash
+npm install exceljs
+```
+
+**Basic Usage**:
+```jsx
+import ExcelJS from 'exceljs';
+import { saveAs } from 'file-saver';
+
+const exportToExcel = async (userData) => {
+  const workbook = new ExcelJS.Workbook();
+  const worksheet = workbook.addWorksheet('Users');
+
+  worksheet.columns = [
+    { header: 'ID', key: 'id', width: 10 },
+    { header: 'Name', key: 'name', width: 25 },
+    { header: 'Email', key: 'email', width: 30 },
+  ];
+
+  userData.forEach(user => worksheet.addRow(user));
+
+  // Style header row
+  worksheet.getRow(1).font = { bold: true, color: { argb: 'FFFFFF' } };
+  worksheet.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: '4F46E5' } };
+
+  const buffer = await workbook.xlsx.writeBuffer();
+  saveAs(new Blob([buffer]), 'UsersList.xlsx');
+};
+```
+
+**Use Cases**: Complex Excel export/import with cell styling, multi-sheet workbook generation, enterprise reporting.
+
 ## Comparison Table
 
 | Library | Bundle Size | Tree Shakeable | TypeScript | Use Case |
 |---------|-------------|----------------|------------|----------|
 | Lodash | Large (full) | Yes (individual) | Good | Data manipulation |
 | clsx | Tiny | N/A | Excellent | Conditional classes |
-| date-fns | Small (tree-shakeable) | Yes | Excellent | Date operations |
+| tailwind-merge | Small | Yes | Excellent | Tailwind class merging |
+| date-fns | Small (tree-shakeable) | Yes | Excellent | Date operations (immutable, modern) |
+| Moment.js | Large (~70kB) | No | Good | Date operations (mutable, OOP, legacy) |
+| query-string | Small | Yes | Excellent | URL query string parsing & stringifying |
 | UUID | Tiny | Yes | Excellent | Unique identifiers |
+| file-saver | Tiny | Yes | Good | Saving client-side Blobs/Files |
+| js-file-download | Tiny | N/A | Good | Binary/API file download trigger |
+| ExcelJS | Medium | Yes | Excellent | XLSX export with styles & formulas |
 
 ## When to Use Each
 
 - **Lodash**: When you need comprehensive data manipulation utilities
 - **clsx**: When you need conditional className construction
-- **date-fns**: When you need date manipulation and formatting
+- **tailwind-merge**: When you need to resolve Tailwind CSS class conflicts
+- **date-fns**: When you need light, modular, immutable date operations
+- **Moment.js**: When working with legacy projects or preferring an object-oriented chainable date API
+- **query-string**: When parsing or formatting URL query parameters and complex search state
 - **UUID**: When you need unique identifiers
+- **file-saver**: When saving generated Blobs, canvas images, or files in browser
+- **js-file-download**: When triggering immediate download of binary API responses
+- **ExcelJS**: When creating styled multi-sheet Excel reports with custom cell formats
 
 ## Best Practices
 

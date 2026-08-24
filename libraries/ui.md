@@ -946,6 +946,104 @@ npm install @dnd-kit/sortable
 
 **Use Cases**: Drag-and-drop interactions, sortable lists/grids, kanban boards, file reordering
 
+## Lottie React (lottie-react)
+
+**Description**: Lightweight React component for rendering high-quality Lottie vector animations created in Adobe After Effects or LottieLab.
+
+**Key Features**:
+- High performance vector animation rendering
+- Play, pause, loop, and speed control
+- Interactive animation triggers (hover, scroll, click)
+- Small runtime memory footprint
+- TypeScript support
+
+**Installation**:
+```bash
+npm install lottie-react
+```
+
+**Basic Usage**:
+```jsx
+import Lottie from 'lottie-react';
+import groovyWalkAnimation from './groovyWalk.json';
+
+function AnimationDemo() {
+  return <Lottie animationData={groovyWalkAnimation} loop={true} style={{ height: 300 }} />;
+}
+```
+
+**Use Cases**: Hero header animations, loading spinners, empty states, micro-interactions.
+
+## React Country Flag (react-country-flag)
+
+**Description**: Simple and flexible React component for displaying country flags using SVG or emoji formats based on ISO 3166-1 alpha-2 country codes.
+
+**Key Features**:
+- Render flags as inline SVG or native Emoji
+- Supports custom sizes and CSS classes
+- Covers all standard ISO country codes
+- Zero configuration required
+
+**Installation**:
+```bash
+npm install react-country-flag
+```
+
+**Basic Usage**:
+```jsx
+import ReactCountryFlag from 'react-country-flag';
+
+function FlagList() {
+  return (
+    <div className="flex space-x-4">
+      {/* SVG Flag */}
+      <ReactCountryFlag countryCode="US" svg style={{ width: '2em', height: '2em' }} />
+      <ReactCountryFlag countryCode="GB" svg style={{ width: '2em', height: '2em' }} />
+      {/* Emoji Flag */}
+      <ReactCountryFlag countryCode="IN" style={{ fontSize: '2em' }} />
+    </div>
+  );
+}
+```
+
+**Use Cases**: Multi-language switchers, country selectors, phone code pickers, user profile location badges.
+
+## React Player (react-player)
+
+**Description**: React component for playing videos and media from a variety of sources including YouTube, Vimeo, Twitch, SoundCloud, HLS, and raw file URLs.
+
+**Key Features**:
+- Single unified API for all video/audio providers
+- Responsive aspect ratio scaling
+- Playback controls (play, pause, seek, volume, speed)
+- Custom player UI integration
+- SSR & Next.js friendly
+
+**Installation**:
+```bash
+npm install react-player
+```
+
+**Basic Usage**:
+```jsx
+import ReactPlayer from 'react-player';
+
+function VideoPlayer() {
+  return (
+    <div className="aspect-video w-full">
+      <ReactPlayer
+        url="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+        controls={true}
+        width="100%"
+        height="100%"
+      />
+    </div>
+  );
+}
+```
+
+**Use Cases**: Embedded YouTube/Vimeo video player, background video backgrounds, course video platforms, media gallery preview.
+
 ## Comparison Table
 
 | Library | Bundle Size | Learning Curve | Customization | Design System |
@@ -961,6 +1059,9 @@ npm install @dnd-kit/sortable
 | Motion | Medium | Medium | Very High | Unstyled |
 | React Resizable Panels | Small | Low | High | Unstyled |
 | Vaul | Small | Low | High | Unstyled |
+| Lottie React | Small | Low | High | Vector Animations |
+| React Country Flag | Tiny | Low | High | Flag Icons |
+| React Player | Medium | Low | High | Universal Media Player |
 
 ## When to Use Each
 
@@ -969,6 +1070,9 @@ npm install @dnd-kit/sortable
 - **Ant Design**: When building enterprise applications with professional requirements
 - **ShadCN/UI**: When you want maximum control and modern aesthetics
 - **React Icons**: When you need icons from popular libraries with easy React integration
+- **Lottie React**: When rendering vector animations exported from After Effects
+- **React Country Flag**: When needing country flag visuals for language or phone pickers
+- **React Player**: When embedding video content from YouTube, Vimeo, Twitch, or custom video streams
 
 ## Best Practices
 

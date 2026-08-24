@@ -500,6 +500,77 @@ function FormDatePicker() {
 
 **Use Cases**: Date selection, booking systems, calendar widgets, date range selection
 
+## react-phone-number-input
+
+**Description**: International phone number input component for React with country selector dropdown, flag icons, and E.164 phone formatting.
+
+**Key Features**:
+- Country selection dropdown with flag icons
+- Automatic E.164 phone number formatting
+- Phone number validation (`isValidPhoneNumber`)
+- Seamless integration with React Hook Form
+- Highly customizable input styling and country flags
+- Accessible keyboard navigation
+
+**Installation**:
+```bash
+npm install react-phone-number-input
+```
+
+**Basic Usage**:
+```jsx
+import 'react-phone-number-input/style.css';
+import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
+import { useState } from 'react';
+
+function PhoneForm() {
+  const [value, setValue] = useState();
+
+  return (
+    <div>
+      <PhoneInput
+        placeholder="Enter phone number"
+        defaultCountry="US"
+        value={value}
+        onChange={setValue}
+      />
+      {value && !isValidPhoneNumber(value) && (
+        <span className="text-red-500 text-sm">Invalid phone number</span>
+      )}
+    </div>
+  );
+}
+
+// With React Hook Form
+import { useForm, Controller } from 'react-hook-form';
+
+function HookFormPhone() {
+  const { control, handleSubmit } = useForm();
+
+  const onSubmit = (data) => console.log(data);
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <Controller
+        name="phone"
+        control={control}
+        rules={{ validate: isValidPhoneNumber }}
+        render={({ field: { onChange, value } }) => (
+          <PhoneInput
+            defaultCountry="US"
+            value={value}
+            onChange={onChange}
+          />
+        )}
+      />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+```
+
+**Use Cases**: International phone inputs, SMS verification forms, checkout contact details.
+
 ## Comparison Table
 
 | Library | Bundle Size | TypeScript | Performance | Learning Curve |
@@ -510,6 +581,7 @@ function FormDatePicker() {
 | Zod | Small | Excellent | High | Medium |
 | Input OTP | Small | Excellent | High | Low |
 | React Day Picker | Medium | Excellent | High | Low |
+| React Phone Input | Medium | Excellent | High | Low |
 
 ## When to Use Each
 
@@ -517,6 +589,7 @@ function FormDatePicker() {
 - **Formik**: When you need comprehensive form state management and validation
 - **Yup**: When you need flexible schema validation with JavaScript/TypeScript
 - **Zod**: When you're using TypeScript and want type-safe validation
+- **React Phone Input**: When you need international phone inputs with country flag selection
 
 ## Best Practices
 

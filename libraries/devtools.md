@@ -547,6 +547,97 @@ module.exports = {
 
 **Use Cases**: Complex build requirements, legacy projects, extensive customization
 
+## react-scripts
+
+**Description**: Configuration and scripts used by Create React App (CRA) to handle builds, local development server, testing, and linting without manual Webpack/Babel setup.
+
+**Key Features**:
+- Zero-configuration build pipeline
+- Built-in dev server with Hot Reloading
+- Preconfigured Jest test runner
+- ESLint integration
+- Webpack & Babel under the hood
+
+**Installation**:
+```bash
+npm install react-scripts --save
+```
+
+**Basic Usage**:
+```json
+{
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  }
+}
+```
+
+**Use Cases**: Standard Create React App projects, quick React prototyping without custom bundler configs.
+
+## web-vitals
+
+**Description**: Tiny library for measuring key Core Web Vitals metrics in real user browsers (Real User Monitoring / RUM).
+
+**Key Features**:
+- Measures CLS (Cumulative Layout Shift)
+- Measures INP / FID (Interaction to Next Paint / First Input Delay)
+- Measures LCP (Largest Contentful Paint)
+- Measures TTFB & FCP
+- Lightweight with zero dependencies
+- Easy integration with Analytics (GA, Sentry, LogRocket)
+
+**Installation**:
+```bash
+npm install web-vitals
+```
+
+**Basic Usage**:
+```jsx
+import { onCLS, onINP, onLCP } from 'web-vitals';
+
+function sendToAnalytics(metric) {
+  const body = JSON.stringify({ [metric.name]: metric.value });
+  (navigator.sendBeacon && navigator.sendBeacon('/analytics', body)) ||
+    fetch('/analytics', { body, method: 'POST', keepalive: true });
+}
+
+onCLS(sendToAnalytics);
+onINP(sendToAnalytics);
+onLCP(sendToAnalytics);
+```
+
+**Use Cases**: Real-user performance tracking, Web Vitals monitoring, SEO performance alignment.
+
+## env-cmd
+
+**Description**: Simple utility for executing CLI commands using environment variables specified in `.env` files.
+
+**Key Features**:
+- Custom environment file loading (`.env.staging`, `.env.production`)
+- Supports JSON, JS, and standard `.env` formats
+- Multi-environment command switching
+- Cross-platform support (Windows, macOS, Linux)
+
+**Installation**:
+```bash
+npm install env-cmd --save-dev
+```
+
+**Basic Usage**:
+```json
+{
+  "scripts": {
+    "start:staging": "env-cmd -f .env.staging react-scripts start",
+    "build:prod": "env-cmd -f .env.production vite build"
+  }
+}
+```
+
+**Use Cases**: Multi-environment build scripts, loading custom staging/prod configs in npm scripts.
+
 ## Comparison Table
 
 | Tool | Purpose | Learning Curve | Performance | Use Case |
@@ -558,6 +649,9 @@ module.exports = {
 | Vite | Build Tool | Low | Very Fast | Modern projects |
 | Webpack | Build Tool | High | Medium | Complex projects |
 | Sonar | Code Analysis | Medium | Medium | Quality monitoring |
+| react-scripts | CRA Scripts & Build | Low | Medium | Create React App projects |
+| web-vitals | Performance Metrics | Low | Fast | Real User Monitoring (RUM) |
+| env-cmd | Env Script Runner | Low | Fast | Multi-environment npm scripts |
 
 ## When to Use Each
 
@@ -567,6 +661,9 @@ module.exports = {
 - **TypeScript**: Use in large projects or when type safety is important
 - **Vite**: Use for new projects with modern tooling
 - **Webpack**: Use when you need extensive customization or have complex requirements
+- **react-scripts**: Use when maintaining existing Create React App codebases
+- **web-vitals**: Use to monitor real-user performance and Core Web Vitals score
+- **env-cmd**: Use when running npm scripts with target-specific environment files (.env.staging, .env.prod)
 
 ## Best Practices
 
