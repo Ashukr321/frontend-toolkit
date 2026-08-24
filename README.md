@@ -66,6 +66,8 @@ Libraries for building and validating forms.
 - **Input OTP** - One-time password input component with validation
 - **React Day Picker** - Flexible date picker component with customizable styling
 - **React Phone Number Input** - International phone number input with country flag selector
+- **React Dropzone** - Lightweight HTML5 drag-and-drop file upload zone hook & component
+- **Uppy** - Enterprise modular file uploader with Dashboard widget & S3 integration
 
 ### 🌐 [API & Data Fetching](./libraries/api.md)
 Tools for making HTTP requests and managing API interactions.

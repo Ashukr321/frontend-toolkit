@@ -571,17 +571,124 @@ function HookFormPhone() {
 
 **Use Cases**: International phone inputs, SMS verification forms, checkout contact details.
 
+## React Dropzone (react-dropzone)
+
+**Description**: Flexible, unstyled HTML5 drag-and-drop file upload zone component and React hook (`useDropzone`).
+
+**Key Features**:
+- Unstyled React hook (`useDropzone`) for complete design control
+- Drag and drop file handling
+- File type (MIME) and file size validation
+- Multiple file selection and image previews
+- Seamless integration with React Hook Form
+
+**Installation**:
+```bash
+npm install react-dropzone
+```
+
+**Basic Usage**:
+```jsx
+import { useDropzone } from 'react-dropzone';
+import { useCallback, useState } from 'react';
+
+function DropzoneExample() {
+  const [files, setFiles] = useState([]);
+
+  const onDrop = useCallback((acceptedFiles) => {
+    setFiles(acceptedFiles.map(file => Object.assign(file, {
+      preview: URL.createObjectURL(file)
+    })));
+  }, []);
+
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    onDrop,
+    accept: { 'image/*': [] },
+    maxSize: 5242880 // 5MB
+  });
+
+  return (
+    <div
+      {...getRootProps()}
+      className={`p-8 border-2 border-dashed rounded-lg text-center cursor-pointer ${
+        isDragActive ? 'border-blue-500 bg-blue-50' : 'border-gray-300'
+      }`}
+    >
+      <input {...getInputProps()} />
+      {isDragActive ? (
+        <p>Drop the files here...</p>
+      ) : (
+        <p>Drag & drop files here, or click to select files</p>
+      )}
+    </div>
+  );
+}
+```
+
+**Use Cases**: Custom drag-and-drop upload fields, avatar uploaders, attachment form inputs.
+
+## Uppy (@uppy/react)
+
+**Description**: Modular, enterprise-grade JavaScript file uploader with ready-to-use React UI components (Dashboard, Drag & Drop), progress bars, and resumable uploads.
+
+**Key Features**:
+- Complete ready-to-use Dashboard modal or inline widget
+- Drag and drop, camera capture, and remote URL file imports
+- Resumable uploads via Tus protocol
+- Direct uploads to AWS S3, Google Cloud Storage, or custom servers
+- Image preview, thumbnail generation, and metadata editing
+
+**Installation**:
+```bash
+npm install @uppy/core @uppy/react @uppy/dashboard @uppy/xhr-upload
+npm install @uppy/core/dist/style.css @uppy/dashboard/dist/style.css
+```
+
+**Basic Usage**:
+```jsx
+import React, { useState } from 'react';
+import Uppy from '@uppy/core';
+import XHRUpload from '@uppy/xhr-upload';
+import { Dashboard } from '@uppy/react';
+
+import '@uppy/core/dist/style.min.css';
+import '@uppy/dashboard/dist/style.min.css';
+
+function UppyUploader() {
+  const [uppy] = useState(() =>
+    new Uppy({ autoProceed: false }).use(XHRUpload, {
+      endpoint: '/api/upload',
+      fieldName: 'file',
+    })
+  );
+
+  return (
+    <Dashboard
+      uppy={uppy}
+      plugins={[]}
+      showProgressDetails={true}
+      width="100%"
+      height={400}
+    />
+  );
+}
+```
+
+**Use Cases**: Complex file uploads, cloud storage uploads (S3), resumable large file transfers, multi-source file pickers.
+
 ## Comparison Table
 
-| Library | Bundle Size | TypeScript | Performance | Learning Curve |
-|---------|-------------|------------|-------------|----------------|
-| React Hook Form | Small | Excellent | High | Low |
-| Formik | Medium | Good | Medium | Low |
-| Yup | Small | Good | High | Low |
-| Zod | Small | Excellent | High | Medium |
-| Input OTP | Small | Excellent | High | Low |
-| React Day Picker | Medium | Excellent | High | Low |
-| React Phone Input | Medium | Excellent | High | Low |
+| Library | Bundle Size | TypeScript | Performance | Learning Curve | Use Case |
+|---------|-------------|------------|-------------|----------------|----------|
+| React Hook Form | Small | Excellent | High | Low | Form state management |
+| Formik | Medium | Good | Medium | Low | Form state management |
+| Yup | Small | Good | High | Low | Schema validation |
+| Zod | Small | Excellent | High | Medium | TypeScript type-safe validation |
+| Input OTP | Small | Excellent | High | Low | OTP verification inputs |
+| React Day Picker | Medium | Excellent | High | Low | Date picker component |
+| React Phone Input | Medium | Excellent | High | Low | Phone number inputs with country flags |
+| React Dropzone | Small | Excellent | High | Low | Custom drag-and-drop file upload zones |
+| Uppy | Medium | Excellent | High | Medium | Enterprise file upload Dashboard & S3 integration |
 
 ## When to Use Each
 
@@ -590,6 +697,8 @@ function HookFormPhone() {
 - **Yup**: When you need flexible schema validation with JavaScript/TypeScript
 - **Zod**: When you're using TypeScript and want type-safe validation
 - **React Phone Input**: When you need international phone inputs with country flag selection
+- **React Dropzone**: When building customized drag-and-drop file upload fields inside forms
+- **Uppy**: When requiring a full-featured file upload UI widget with cloud storage (S3) or resumable uploads
 
 ## Best Practices
 

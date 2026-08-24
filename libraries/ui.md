@@ -1059,6 +1059,7 @@ function VideoPlayer() {
 | Motion | Medium | Medium | Very High | Unstyled |
 | React Resizable Panels | Small | Low | High | Unstyled |
 | Vaul | Small | Low | High | Unstyled |
+| dnd-kit | Small | Medium | Very High | Drag and Drop Toolkit |
 | Lottie React | Small | Low | High | Vector Animations |
 | React Country Flag | Tiny | Low | High | Flag Icons |
 | React Player | Medium | Low | High | Universal Media Player |
@@ -1070,6 +1071,7 @@ function VideoPlayer() {
 - **Ant Design**: When building enterprise applications with professional requirements
 - **ShadCN/UI**: When you want maximum control and modern aesthetics
 - **React Icons**: When you need icons from popular libraries with easy React integration
+- **dnd-kit**: When building accessible drag-and-drop interfaces, sortable lists, or Kanban boards
 - **Lottie React**: When rendering vector animations exported from After Effects
 - **React Country Flag**: When needing country flag visuals for language or phone pickers
 - **React Player**: When embedding video content from YouTube, Vimeo, Twitch, or custom video streams
