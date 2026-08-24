@@ -215,6 +215,74 @@ function App() {
 
 **Use Cases**: Interactive animations, micro-interactions, complex motion design
 
+## GSAP (GreenSock Animation Platform)
+
+**Description**: High-performance, professional-grade JavaScript animation library for HTML5, SVG, React, and 3D animations with timeline control and ScrollTrigger capabilities.
+
+**Key Features**:
+- Unmatched high performance & smooth 60fps animations
+- Timeline management (`gsap.timeline()`) for complex sequencing
+- `ScrollTrigger` plugin for scroll-driven animations and pinning
+- Works seamlessly with React (`useGSAP` hook), Vue, Canvas, and Three.js
+- Animates any JS object, CSS property, SVG, or canvas path
+- Robust plugin ecosystem (Flip, SplitText, MorphSVG, DrawSVG)
+
+**Installation**:
+```bash
+npm install gsap @gsap/react
+```
+
+**Basic Usage**:
+```jsx
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+function HeroAnimation() {
+  const container = useRef(null);
+
+  useGSAP(() => {
+    // Timeline animation
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+    tl.from('.hero-title', { y: 50, opacity: 0, duration: 1 })
+      .from('.hero-subtitle', { y: 30, opacity: 0, duration: 0.8 }, '-=0.5')
+      .from('.hero-btn', { scale: 0.8, opacity: 0, duration: 0.5 }, '-=0.3');
+
+    // ScrollTrigger animation
+    gsap.to('.scroll-card', {
+      scrollTrigger: {
+        trigger: '.scroll-card',
+        start: 'top 80%',
+        end: 'bottom 20%',
+        scrub: true,
+      },
+      x: 100,
+      rotation: 360,
+    });
+  }, { scope: container });
+
+  return (
+    <div ref={container} className="p-8">
+      <h1 className="hero-title text-4xl font-bold">Welcome to GSAP</h1>
+      <p className="hero-subtitle text-lg text-gray-600">High performance animations</p>
+      <button className="hero-btn mt-4 px-6 py-2 bg-indigo-600 text-white rounded">
+        Get Started
+      </button>
+      
+      <div className="scroll-card mt-20 p-6 bg-purple-100 rounded-lg w-40 h-40">
+        Scroll Me
+      </div>
+    </div>
+  );
+}
+```
+
+**Use Cases**: Complex sequence timelines, scroll-driven interactive animations (ScrollTrigger), SVG path morphing, high-performance landing page animations.
+
 ## Comparison Table
 
 | Library | Approach | Bundle Size | Performance | Learning Curve |
@@ -222,14 +290,16 @@ function App() {
 | Tailwind CSS | Utility-first | Small | High | Medium |
 | Styled Components | CSS-in-JS | Medium | Medium | Low |
 | Emotion | CSS-in-JS | Small | High | Medium |
-| Framer Motion | Animation | Medium | High | Medium |
+| Framer Motion | React Animation | Medium | High | Medium |
+| GSAP | Pro Animation & Timelines | Medium | Very High | Medium |
 
 ## When to Use Each
 
 - **Tailwind CSS**: When you prefer utility-first approach and rapid development
 - **Styled Components**: When you want CSS-in-JS with React integration
 - **Emotion**: When you need high-performance CSS-in-JS
-- **Framer Motion**: When you need complex animations and interactions
+- **Framer Motion**: When you need React-native declarative component animations and gestures
+- **GSAP**: When you need ultra-high performance timelines, scroll-driven animations (ScrollTrigger), or SVG/canvas morphing
 
 ## Best Practices
 

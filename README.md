@@ -49,6 +49,7 @@ CSS frameworks, styling libraries, and animation tools.
 - **Styled Components** - CSS-in-JS library for React
 - **Emotion** - CSS-in-JS library designed for high performance
 - **Framer Motion** - Production-ready motion library for React
+- **GSAP (GreenSock Animation Platform)** - Professional-grade JavaScript animation engine & ScrollTrigger timelines
 
 ### 🔄 [State Management](./libraries/state.md)
 Libraries for managing application state efficiently.
