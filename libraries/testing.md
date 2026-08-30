@@ -308,6 +308,27 @@ describe('Button Component', () => {
 
 **Use Cases**: End-to-end testing, user journey testing, API integration testing
 
+## Agent QA
+
+**Description**: Source-available CLI for running natural-language web and mobile application tests, with execution memory that helps test flows adapt when interfaces change.
+
+**Key Features**:
+- Natural-language test definitions
+- Web and mobile application testing
+- Execution memory and UI adaptation
+- MCP support for agent integrations
+
+**Installation**:
+```bash
+npm install -g agent-qa
+```
+
+**Project**: [github.com/vostride/agent-qa](https://github.com/vostride/agent-qa)
+
+**License**: FSL-1.1-ALv2; each release converts to Apache-2.0 after two years.
+
+**Use Cases**: End-to-end application testing, regression testing, and agent-driven QA workflows
+
 ## Testing Best Practices
 
 ### 1. Test Structure (AAA Pattern)
@@ -380,12 +401,14 @@ const renderWithRouter = (ui, { route = '/' } = {}) => {
 | Jest | Unit/Integration | Low | Node.js | Logic testing |
 | React Testing Library | Component | Medium | jsdom | Component testing |
 | Cypress | E2E/Component | Medium | Real browsers | User flow testing |
+| Agent QA | E2E | Varies by configured providers | Web/Mobile | Natural-language application testing |
 
 ## When to Use Each
 
 - **Jest**: For unit testing utility functions, hooks, and business logic
 - **React Testing Library**: For testing React components and user interactions
 - **Cypress**: For end-to-end testing and testing complete user journeys
+- **Agent QA**: For natural-language web and mobile tests that can adapt flows using execution memory
 
 ## Advanced Testing Patterns
 
